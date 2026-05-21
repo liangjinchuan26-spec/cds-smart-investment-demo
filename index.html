@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金鹰CDS智能招商系统 — AI品牌入驻与铺位推荐原型 V5.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-950: #0a1628; --navy-900: #0f1f3a; --navy-800: #15294d; --navy-700: #1a3566;
+  --navy-600: #1e3a5f; --navy-500: #264b80; --navy-400: #3a6ab0; --navy-300: #5c8fd4;
+  --navy-200: #8bb3e8; --navy-100: #bcd4f2; --navy-50: #e8f0fa;
+  --gold-600: #b8860b; --gold-500: #d4a017; --gold-400: #e8b830; --gold-300: #f0cc5e;
+  --gold-200: #f7e39e; --gold-100: #fbf2d5; --gold-50: #fef9ee;
+  --white: #ffffff; --gray-50: #f8f9fb; --gray-100: #f1f3f6; --gray-200: #e4e7ec;
+  --gray-300: #cdd2da; --gray-400: #aeb5c1; --gray-500: #8891a0; --gray-600: #6b7383;
+  --gray-700: #505766; --gray-800: #363c4a; --gray-900: #1f232e;
+  --success: #0d9488; --success-bg: #e6f7f5; --warning: #d97706; --warning-bg: #fef7ed;
+  --danger: #dc2626; --danger-bg: #fef2f2; --info: #2563eb; --info-bg: #eff6ff;
+  --radius-sm: 6px; --radius: 10px; --radius-lg: 16px; --radius-xl: 20px;
+  --shadow-xs: 0 1px 2px rgba(10,22,40,0.04);
+  --shadow-sm: 0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04);
+  --shadow: 0 4px 16px rgba(10,22,40,0.06), 0 1px 4px rgba(10,22,40,0.04);
+  --shadow-lg: 0 12px 40px rgba(10,22,40,0.08), 0 4px 12px rgba(10,22,40,0.04);
+  --shadow-xl: 0 24px 60px rgba(10,22,40,0.12), 0 8px 24px rgba(10,22,40,0.06);
+  --font-display: 'Noto Serif SC', 'DM Serif Display', serif;
+  --font-heading: 'Noto Sans SC', 'Inter', sans-serif;
+  --font-body: 'Noto Sans SC', 'Inter', sans-serif;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body); background: var(--gray-50); color: var(--gray-800);
+  line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+
+/* TOP NAV */
+.top-nav {
+  background: var(--navy-900); color: var(--white); display: flex; align-items: center;
+  justify-content: space-between; padding: 0 32px; height: 56px; position: sticky;
+  top: 0; z-index: 1000; box-shadow: 0 2px 16px rgba(10,22,40,0.2);
+}
+.top-nav .logo-area { display: flex; align-items: center; gap: 12px; }
+.top-nav .logo-icon {
+  width: 34px; height: 34px; background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 18px; color: var(--navy-900); font-family: var(--font-display);
+}
+.top-nav .logo-text { font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: 0.5px; }
+.top-nav .logo-sub { font-size: 11px; color: var(--navy-300); font-weight: 500; letter-spacing: 1px; }
+.role-tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 4px; }
+.role-tab {
+  padding: 7px 18px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: var(--transition); color: var(--navy-200); border: none; background: transparent;
+  white-space: nowrap; letter-spacing: 0.3px;
+}
+.role-tab:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+.role-tab.active { background: rgba(255,255,255,0.12); color: var(--white); font-weight: 600; }
+.top-nav .user-area { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--navy-200); }
+.top-nav .user-avatar {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--gold-500);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--navy-900);
+}
+
+/* APP CONTAINER */
+.app-container { display: flex; min-height: calc(100vh - 56px); }
+
+/* SIDEBAR */
+.sidebar {
+  width: 224px; background: var(--white); border-right: 1px solid var(--gray-200);
+  padding: 20px 0; flex-shrink: 0; display: flex; flex-direction: column;
+}
+.sidebar-section { padding: 0 16px; margin-bottom: 8px; }
+.sidebar-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-400); padding: 8px 12px 6px; }
+.sidebar-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: var(--transition); font-size: 13.5px; font-weight: 500;
+  color: var(--gray-600); margin-bottom: 2px; position: relative;
+}
+.sidebar-item:hover { background: var(--gray-100); color: var(--gray-800); }
+.sidebar-item.active { background: var(--navy-50); color: var(--navy-600); font-weight: 600; }
+.sidebar-item.active::before {
+  content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 20px; background: var(--navy-600); border-radius: 0 3px 3px 0;
+}
+.sidebar-item .icon { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.sidebar-badge { margin-left: auto; background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+
+/* MAIN CONTENT */
+.main-content { flex: 1; padding: 28px 36px; overflow-y: auto; max-height: calc(100vh - 56px); }
+.page { display: none; }
+.page.active { display: block; animation: fadeSlideIn 0.35s ease; }
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-header { margin-bottom: 28px; }
+.page-title { font-family: var(--font-heading); font-size: 22px; font-weight: 700; color: var(--gray-900); letter-spacing: -0.3px; }
+.page-subtitle { font-size: 13px; color: var(--gray-500); margin-top: 4px; }
+
+/* CARDS */
+.card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); padding: 24px; margin-bottom: 20px; }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--gray-100); }
+.card-title { font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--gray-900); }
+
+/* FORMS */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+.form-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label { font-size: 12.5px; font-weight: 600; color: var(--gray-700); letter-spacing: 0.2px; }
+.form-label .required { color: var(--danger); margin-left: 2px; }
+.form-input, .form-select, .form-textarea {
+  padding: 9px 14px; border: 1.5px solid var(--gray-300); border-radius: var(--radius-sm);
+  font-size: 13.5px; font-family: var(--font-body); color: var(--gray-800);
+  background: var(--white); transition: var(--transition); outline: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--navy-400); box-shadow: 0 0 0 3px rgba(58,106,176,0.08); }
+.form-input::placeholder { color: var(--gray-400); }
+.form-textarea { resize: vertical; min-height: 80px; }
+.form-select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238891a0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+.file-upload {
+  border: 1.5px dashed var(--gray-300); border-radius: var(--radius); padding: 24px;
+  text-align: center; cursor: pointer; transition: var(--transition); background: var(--gray-50);
+}
+.file-upload:hover { border-color: var(--navy-300); background: var(--navy-50); }
+.file-upload .upload-icon { font-size: 28px; margin-bottom: 8px; }
+.file-upload .upload-text { font-size: 13px; color: var(--gray-500); }
+.file-upload .upload-hint { font-size: 11px; color: var(--gray-400); margin-top: 4px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px;
+  border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 600;
+  font-family: var(--font-body); cursor: pointer; border: none; transition: var(--transition);
+  letter-spacing: 0.2px; white-space: nowrap;
+}
+.btn-primary { background: var(--navy-600); color: #fff; }
+.btn-primary:hover { background: var(--navy-700); box-shadow: var(--shadow); }
+.btn-gold { background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-900); font-weight: 700; }
+.btn-gold:hover { box-shadow: 0 4px 16px rgba(212,160,23,0.3); }
+.btn-outline { background: var(--white); border: 1.5px solid var(--gray-300); color: var(--gray-700); }
+.btn-outline:hover { border-color: var(--gray-400); background: var(--gray-50); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+.btn-lg { padding: 12px 28px; font-size: 15px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+.btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* TAGS */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+  border-radius: 20px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.2px;
+}
+.tag-pass { background: var(--success-bg); color: #0f766e; }
+.tag-warn { background: var(--warning-bg); color: #b45309; }
+.tag-fail { background: var(--danger-bg); color: #b91c1c; }
+.tag-info { background: var(--info-bg); color: #1d4ed8; }
+.tag-gold { background: var(--gold-100); color: #92400e; }
+.tag-neutral { background: var(--gray-100); color: var(--gray-600); }
+.tag-ai { background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #6d28d9; }
+
+.score-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 10px; font-weight: 800; font-size: 16px;
+  font-family: var(--font-display);
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-900);
+}
+
+/* STEPPER */
+.stepper {
+  display: flex; justify-content: space-between; margin-bottom: 32px; position: relative;
+}
+.stepper::before {
+  content: ''; position: absolute; top: 18px; left: 7%; right: 7%;
+  height: 2px; background: var(--gray-200); z-index: 0;
+}
+.stepper .step { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 1; cursor: pointer; }
+.stepper .step-num {
+  width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; background: var(--white); border: 2px solid var(--gray-300);
+  color: var(--gray-400); transition: var(--transition);
+}
+.stepper .step.active .step-num { background: var(--navy-600); border-color: var(--navy-600); color: #fff; }
+.stepper .step.done .step-num { background: var(--success); border-color: var(--success); color: #fff; }
+.stepper .step.ai-step .step-num { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.stepper .step-label { font-size: 11.5px; font-weight: 500; color: var(--gray-400); text-align: center; max-width: 100px; }
+.stepper .step.active .step-label { color: var(--navy-600); font-weight: 600; }
+.stepper .step.done .step-label { color: var(--success); }
+.stepper .step.ai-step .step-label { color: #7c3aed; }
+
+/* CHECK ITEMS */
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;
+  border-radius: var(--radius); background: var(--gray-50); border: 1px solid var(--gray-100); margin-bottom: 10px;
+}
+.check-item .check-icon {
+  width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0; margin-top: 1px;
+}
+.check-icon.pass { background: var(--success-bg); color: var(--success); }
+.check-icon.warn { background: var(--warning-bg); color: var(--warning); }
+.check-icon.fail { background: var(--danger-bg); color: var(--danger); }
+.check-item .check-info { flex: 1; }
+.check-item .check-label { font-size: 13px; font-weight: 600; color: var(--gray-800); }
+.check-item .check-detail { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+
+/* PROFILE CARDS */
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.profile-card {
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius);
+  padding: 16px; transition: var(--transition);
+}
+.profile-card:hover { box-shadow: var(--shadow); }
+.profile-card.ai-generated { border-color: #c4b5fd; background: #faf9ff; }
+.profile-card .profile-label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--gray-400); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+}
+.profile-card.ai-generated .profile-label { color: #7c3aed; }
+.profile-card .profile-label .ai-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #7c3aed; animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.profile-card .profile-value { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+.profile-card .profile-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.profile-card .profile-edit {
+  margin-top: 8px; font-size: 11px; color: var(--navy-400); cursor: pointer; text-decoration: underline;
+  display: none;
+}
+.profile-card:hover .profile-edit { display: block; }
+
+/* STORE CARDS */
+.store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+.store-card {
+  background: var(--white); border: 2px solid var(--gray-200); border-radius: var(--radius-lg);
+  overflow: hidden; transition: var(--transition); cursor: pointer; position: relative;
+}
+.store-card:hover { border-color: var(--navy-300); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.store-card.selected { border-color: var(--gold-400); box-shadow: 0 0 0 4px rgba(212,160,23,0.1); }
+.store-card .store-rank {
+  position: absolute; top: 16px; right: 16px; width: 44px; height: 44px;
+  border-radius: 12px; background: linear-gradient(135deg, var(--navy-600), var(--navy-700));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 18px; font-family: var(--font-display);
+}
+.store-card.selected .store-rank { background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-900); }
+.store-card .store-header { padding: 20px 20px 14px; border-bottom: 1px solid var(--gray-100); }
+.store-card .store-name { font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+.store-card .store-meta { display: flex; gap: 16px; font-size: 12.5px; color: var(--gray-500); }
+.store-card .store-tags { padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+.store-card .store-features { padding: 0 20px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.store-card .feature-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-600); }
+.store-card .feature-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--navy-300); flex-shrink: 0; }
+.store-card .store-actions { padding: 14px 20px; border-top: 1px solid var(--gray-100); display: flex; gap: 10px; }
+.tag-score {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+  border-radius: 6px; font-size: 11.5px; font-weight: 500; background: var(--gray-100); color: var(--gray-700);
+}
+.tag-score .score { font-weight: 700; color: var(--navy-600); font-size: 12px; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(10,22,40,0.5); backdrop-filter: blur(4px);
+  z-index: 2000; display: flex; align-items: center; justify-content: center; animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--white); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl);
+  width: 600px; max-height: 80vh; overflow-y: auto; animation: modalSlide 0.3s ease;
+}
+@keyframes modalSlide { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.modal-header { padding: 20px 24px; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; }
+.modal-title { font-size: 17px; font-weight: 700; color: var(--gray-900); }
+.modal-close {
+  width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border: none; background: var(--gray-100); font-size: 16px; color: var(--gray-500); transition: var(--transition);
+}
+.modal-close:hover { background: var(--gray-200); color: var(--gray-700); }
+.modal-body { padding: 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--gray-200); display: flex; justify-content: flex-end; gap: 10px; }
+
+/* A4 LETTER */
+.a4-letter {
+  background: #fff; width: 100%; max-width: 680px; margin: 0 auto;
+  padding: 56px 64px; box-shadow: var(--shadow-lg); border: 1px solid var(--gray-200);
+  font-size: 13.5px; line-height: 1.8;
+}
+.a4-letter .letter-head { text-align: center; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 2px solid var(--navy-600); }
+.a4-letter .letter-head h2 { font-family: var(--font-display); font-size: 22px; color: var(--navy-900); letter-spacing: 2px; }
+.a4-letter .letter-section { margin-bottom: 20px; }
+.a4-letter .letter-section h4 { font-size: 14px; color: var(--navy-600); margin-bottom: 8px; }
+.a4-letter table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.a4-letter table td { padding: 8px 12px; border: 1px solid var(--gray-200); }
+.a4-letter table td:first-child { background: var(--gray-50); font-weight: 600; width: 30%; }
+.a4-letter .letter-sign { margin-top: 40px; display: flex; justify-content: space-between; }
+
+/* LOADING */
+.loading-overlay { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px; gap: 20px; }
+.spinner { width: 48px; height: 48px; border: 4px solid var(--gray-200); border-top-color: var(--navy-600); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* REVIEW TABLE */
+.review-table { width: 100%; border-collapse: collapse; }
+.review-table th { text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-500); border-bottom: 2px solid var(--gray-200); background: var(--gray-50); }
+.review-table td { padding: 14px 16px; border-bottom: 1px solid var(--gray-100); font-size: 13.5px; }
+.review-table tbody tr { cursor: pointer; transition: var(--transition); }
+.review-table tbody tr:hover { background: var(--navy-50); }
+
+/* INFO RIBBON */
+.info-ribbon { background: var(--navy-50); border: 1px solid var(--navy-200); border-radius: var(--radius); padding: 14px 20px; display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 13px; color: var(--navy-700); }
+.highlight-box { background: linear-gradient(135deg, #fef9ee, #fbf2d5); border: 1px solid var(--gold-300); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+.highlight-box .hl-title { font-weight: 700; color: #92400e; margin-bottom: 6px; font-size: 13px; }
+.highlight-box p { font-size: 12.5px; color: #a16207; margin: 0; }
+
+/* AI processing bar */
+.ai-processing-bar {
+  background: linear-gradient(135deg, #faf9ff, #f5f3ff); border: 1px solid #c4b5fd;
+  border-radius: var(--radius); padding: 20px 24px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.ai-processing-bar .ai-spinner {
+  width: 36px; height: 36px; border: 3px solid #ddd6fe; border-top-color: #7c3aed;
+  border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0;
+}
+.ai-processing-bar .ai-text { flex: 1; }
+.ai-processing-bar .ai-title { font-weight: 700; font-size: 14px; color: #5b21b6; }
+.ai-processing-bar .ai-desc { font-size: 12px; color: #7c3aed; margin-top: 2px; }
+
+.text-center { text-align: center; }
+.mt-16 { margin-top: 16px; } .mt-20 { margin-top: 20px; } .mt-24 { margin-top: 24px; }
+.mb-16 { margin-bottom: 16px; } .mb-20 { margin-bottom: 20px; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.success-state { text-align: center; padding: 48px 24px; }
+.success-state .success-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--success-bg); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.success-state h3 { font-family: var(--font-heading); font-size: 20px; color: var(--gray-900); margin-bottom: 8px; }
+.success-state p { color: var(--gray-500); font-size: 14px; max-width: 400px; margin: 0 auto; }
+
+/* Two-column compare */
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.compare-column { border: 1px solid var(--gray-200); border-radius: var(--radius-lg); overflow: hidden; }
+.compare-column .col-header { padding: 14px 20px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.compare-column.brand-col .col-header { background: #eff6ff; color: #1e40af; }
+.compare-column.ai-col .col-header { background: #faf9ff; color: #6d28d9; }
+.compare-column .col-body { padding: 16px 20px; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+/* Status indicator */
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.status-dot.green { background: var(--success); }
+.status-dot.amber { background: var(--warning); }
+.status-dot.purple { background: #7c3aed; }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP NAVIGATION ===== -->
+<nav class="top-nav">
+  <div class="logo-area">
+    <div class="logo-icon">鹰</div>
+    <div>
+      <div class="logo-text">金鹰 CDS 智能招商系统</div>
+      <div class="logo-sub">Commercial Distribution System</div>
+    </div>
+  </div>
+  <div class="role-tabs" id="roleTabs">
+    <button class="role-tab" data-role="brand" onclick="switchRole('brand')">品牌方端</button>
+    <button class="role-tab active" data-role="staff" onclick="switchRole('staff')">商营人员端</button>
+    <button class="role-tab" data-role="manager" onclick="switchRole('manager')">商品中心领导</button>
+  </div>
+  <div class="user-area" id="userArea">
+    <span id="userRoleName">张敏 — 商营人员 · 南京金鹰新街口店</span>
+    <div class="user-avatar" id="userAvatar">张</div>
+  </div>
+</nav>
+
+<div class="app-container">
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-section" id="sidebarBrand" style="display:none;">
+    <div class="sidebar-label">品牌方功能</div>
+    <div class="sidebar-item active" data-page="brand-apply" onclick="switchPage('brand-apply', this)"><span class="icon">📝</span>品牌入驻申请</div>
+    <div class="sidebar-item" data-page="brand-status" onclick="switchPage('brand-status', this)"><span class="icon">📊</span>申请状态查看</div>
+  </div>
+  <div class="sidebar-section" id="sidebarStaff">
+    <div class="sidebar-label">招商管理（商营人员全流程）</div>
+    <div class="sidebar-item active" data-page="staff-review" onclick="switchPage('staff-review', this)"><span class="icon">🔍</span>品牌入驻复核<span class="sidebar-badge">2</span></div>
+    <div class="sidebar-item" data-page="contract-recommend" onclick="switchPage('contract-recommend', this)"><span class="icon">🏬</span>合同申报与铺位推荐</div>
+    <div class="sidebar-item" data-page="letter-intent" onclick="switchPage('letter-intent', this)"><span class="icon">📄</span>意向书生成与发送</div>
+    <div class="sidebar-item" data-page="contract-create" onclick="switchPage('contract-create', this)"><span class="icon">📝</span>创建正式合同</div>
+  </div>
+  <div class="sidebar-section" id="sidebarManager" style="display:none;">
+    <div class="sidebar-label">品类管理</div>
+    <div class="sidebar-item active" data-page="manager-review" onclick="switchPage('manager-review', this)"><span class="icon">🔍</span>品牌复核与品类判定<span class="sidebar-badge">3</span></div>
+  </div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content" id="mainContent">
+
+<!-- ==================== BRAND SIDE PAGES ==================== -->
+
+<!-- Brand Apply -->
+<div class="page" id="page-brand-apply">
+  <div class="page-header">
+    <h1 class="page-title">品牌入驻申请</h1>
+    <p class="page-subtitle">招商平台 · zhaoshang.jinying.com — 品牌方提交入驻资料，AI将自动审核并扩展品牌信息</p>
+  </div>
+
+  <div class="highlight-box" style="margin-bottom:24px;">
+    <div class="hl-title">前置条件：供应商身份注册</div>
+    <p>品牌入驻前，贵司需先在<strong>招投标平台（zhaobiao.jinying.com）</strong>完成供应商身份注册，成为金鹰合格供应商。如尚未注册，请先前往招投标平台完成企业注册。</p>
+  </div>
+
+  <div class="stepper" id="brandApplyStepper">
+    <div class="step active" data-step="1"><div class="step-num">1</div><div class="step-label">公司信息</div></div>
+    <div class="step" data-step="2"><div class="step-num">2</div><div class="step-label">品牌信息</div></div>
+    <div class="step" data-step="3"><div class="step-num">3</div><div class="step-label">上传资质</div></div>
+    <div class="step ai-step" data-step="4"><div class="step-num">4</div><div class="step-label">AI处理中</div></div>
+    <div class="step" data-step="5"><div class="step-num">5</div><div class="step-label">提交完成</div></div>
+  </div>
+
+  <!-- Step 1: Company Info -->
+  <div class="card" id="baStep1">
+    <div class="card-header"><h2 class="card-title">公司基本信息</h2></div>
+    <div class="info-ribbon"><span style="font-size:18px;">ℹ️</span><span>请填写与营业执照一致的公司信息。提交后AI将自动核验工商信息真实性。</span></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">公司名称 <span class="required">*</span></label><input class="form-input" placeholder="请输入公司全称"></div>
+      <div class="form-group"><label class="form-label">统一社会信用代码 <span class="required">*</span></label><input class="form-input" placeholder="18位信用代码"></div>
+      <div class="form-group"><label class="form-label">法人代表 <span class="required">*</span></label><input class="form-input" placeholder="请输入法人代表姓名"></div>
+      <div class="form-group"><label class="form-label">注册资本（万元） <span class="required">*</span></label><input class="form-input" placeholder="请输入注册资本" type="number"></div>
+      <div class="form-group"><label class="form-label">成立日期 <span class="required">*</span></label><input class="form-input" type="date"></div>
+      <div class="form-group"><label class="form-label">联系人 <span class="required">*</span></label><input class="form-input" placeholder="请输入联系人姓名"></div>
+      <div class="form-group"><label class="form-label">联系电话 <span class="required">*</span></label><input class="form-input" placeholder="请输入联系电话"></div>
+      <div class="form-group full"><label class="form-label">经营范围 <span class="required">*</span></label><textarea class="form-textarea" placeholder="请描述公司经营范围"></textarea></div>
+    </div>
+    <div class="mt-20"><button class="btn btn-primary btn-lg" onclick="brandGoStep(2)">下一步：填写品牌信息</button></div>
+  </div>
+
+  <!-- Step 2: Brand Info -->
+  <div class="card" id="baStep2" style="display:none;">
+    <div class="card-header"><h2 class="card-title">品牌基本信息</h2></div>
+    <div class="info-ribbon"><span style="font-size:18px;">💡</span><span>请尽可能详细地描述品牌信息，这将帮助AI更准确地扩展品牌画像和匹配合适的铺位。</span></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">品牌名称（中文） <span class="required">*</span></label><input class="form-input" placeholder="请输入品牌中文名称"></div>
+      <div class="form-group"><label class="form-label">品牌名称（英文）</label><input class="form-input" placeholder="请输入品牌英文名称"></div>
+      <div class="form-group"><label class="form-label">商标注册号 <span class="required">*</span></label><input class="form-input" placeholder="请输入商标注册号"></div>
+      <div class="form-group"><label class="form-label">商标类别 <span class="required">*</span></label>
+        <select class="form-select"><option value="">请选择</option><option value="25">第25类 - 服装鞋帽</option><option value="35">第35类 - 广告销售</option><option value="18">第18类 - 皮革皮具</option><option value="14">第14类 - 珠宝钟表</option><option value="3">第3类 - 日化用品</option><option value="28">第28类 - 体育器械</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">商标注册人 <span class="required">*</span></label><input class="form-input" placeholder="请输入商标注册人名称"></div>
+      <div class="form-group"><label class="form-label">品牌官网/电商链接</label><input class="form-input" placeholder="https://..."></div>
+      <div class="form-group full">
+        <label class="form-label">品牌描述（≤200字） <span class="required">*</span></label>
+        <textarea class="form-textarea" placeholder="请详细描述品牌：品牌故事、产品定位、设计风格、目标客群、价格区间、市场影响力、门店覆盖等..." style="min-height:120px;"></textarea>
+      </div>
+    </div>
+    <div class="btn-group mt-20">
+      <button class="btn btn-primary btn-lg" onclick="brandGoStep(3)">下一步：上传资质文件</button>
+      <button class="btn btn-outline btn-lg" onclick="brandGoStep(1)">上一步</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Upload -->
+  <div class="card" id="baStep3" style="display:none;">
+    <div class="card-header"><h2 class="card-title">资质文件上传</h2></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">营业执照扫描件 <span class="required">*</span></label><div class="file-upload"><div class="upload-icon">📎</div><div class="upload-text">点击上传或拖拽文件</div><div class="upload-hint">支持 PDF / JPG / PNG</div></div></div>
+      <div class="form-group"><label class="form-label">商标注册证扫描件 <span class="required">*</span></label><div class="file-upload"><div class="upload-icon">📋</div><div class="upload-text">点击上传商标证</div><div class="upload-hint">支持 PDF / JPG / PNG</div></div></div>
+      <div class="form-group"><label class="form-label">品牌授权书扫描件</label><div class="file-upload"><div class="upload-icon">📄</div><div class="upload-text">如非直营品牌须上传</div><div class="upload-hint">支持 PDF / JPG / PNG</div></div></div>
+      <div class="form-group"><label class="form-label">品牌画册/产品图册（选填）</label><div class="file-upload"><div class="upload-icon">🖼️</div><div class="upload-text">上传品牌宣传资料</div><div class="upload-hint">帮助商营人员更好理解品牌</div></div></div>
+    </div>
+    <div class="btn-group mt-20">
+      <button class="btn btn-gold btn-lg" onclick="brandGoStep(4)">提交申请，AI开始处理</button>
+      <button class="btn btn-outline btn-lg" onclick="brandGoStep(2)">上一步</button>
+    </div>
+  </div>
+
+  <!-- Step 4: AI Processing -->
+  <div class="card" id="baStep4" style="display:none;">
+    <div class="card-header"><h2 class="card-title">AI正在处理您的入驻申请...</h2></div>
+    <div id="aiProcessingStages">
+      <div class="ai-processing-bar"><div class="ai-spinner"></div><div class="ai-text"><div class="ai-title">正在核验工商信息...</div><div class="ai-desc">比对国家企业信用信息公示系统数据</div></div></div>
+      <div class="ai-processing-bar" style="opacity:0.5;"><div class="ai-spinner" style="animation:none;border-top-color:#ddd6fe;"></div><div class="ai-text"><div class="ai-title" style="color:#a78bfa;">等待中：商标信息核验</div><div class="ai-desc">查询商标局数据库</div></div></div>
+      <div class="ai-processing-bar" style="opacity:0.4;"><div class="ai-spinner" style="animation:none;border-top-color:#ddd6fe;"></div><div class="ai-text"><div class="ai-title" style="color:#a78bfa;">等待中：品牌画像扩展</div><div class="ai-desc">AI分析品牌定位、客群、风格、竞品等</div></div></div>
+      <div class="ai-processing-bar" style="opacity:0.3;"><div class="ai-spinner" style="animation:none;border-top-color:#ddd6fe;"></div><div class="ai-text"><div class="ai-title" style="color:#a78bfa;">等待中：品类自动归集</div><div class="ai-desc">匹配CDS品类体系</div></div></div>
+    </div>
+    <div class="text-center mt-24">
+      <p style="color:var(--gray-500);font-size:13px;">AI处理完成后，将自动提交给商营人员复核</p>
+    </div>
+  </div>
+
+  <!-- Step 5: Done -->
+  <div class="card" id="baStep5" style="display:none;">
+    <div class="success-state">
+      <div class="success-icon">✅</div>
+      <h3>入驻申请已提交成功！</h3>
+      <p>您的品牌申请已进入<strong>商营人员复核</strong>阶段。AI已完成初步审核和品牌信息扩展，商营人员将复核AI结果并最终确认。您可在「申请状态查看」中追踪进度。</p>
+      <div style="margin-top:16px;padding:16px;background:var(--gray-50);border-radius:var(--radius);text-align:left;max-width:360px;margin-left:auto;margin-right:auto;">
+        <div style="font-size:12px;color:var(--gray-500);margin-bottom:4px;">申请编号</div>
+        <div style="font-weight:700;color:var(--navy-600);">APP20260042</div>
+        <div style="font-size:12px;color:var(--gray-500);margin:12px 0 4px;">当前状态</div>
+        <div><span class="tag tag-warn">待商营人员复核</span></div>
+      </div>
+      <div class="mt-24"><button class="btn btn-primary btn-lg" onclick="switchToBrandStatus()">查看申请状态</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Brand Status -->
+<div class="page" id="page-brand-status">
+  <div class="page-header">
+    <h1 class="page-title">申请状态查看</h1>
+    <p class="page-subtitle">追踪品牌入驻申请的审核进度，查看AI生成的品牌扩展信息</p>
+  </div>
+  <div class="card">
+    <table class="review-table">
+      <thead><tr><th>申请编号</th><th>品牌名称</th><th>提交时间</th><th>当前状态</th><th>AI审核</th><th>商营复核</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:600;color:var(--navy-600);">APP20260042</td><td><strong>THE ELEGANT</strong></td><td>2026-05-21 09:15</td>
+          <td><span class="tag tag-warn">待复核</span></td><td><span class="tag tag-pass">已通过</span></td>
+          <td><span class="status-dot amber"></span> 处理中</td>
+          <td><button class="btn btn-gold btn-sm" onclick="showBrandAIProfile()">查看AI扩展信息</button></td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--navy-600);">APP20260035</td><td><strong>悦动Pro Youth</strong></td><td>2026-05-18 14:20</td>
+          <td><span class="tag tag-pass">已通过</span></td><td><span class="tag tag-pass">已通过</span></td>
+          <td><span class="status-dot green"></span> 已确认</td>
+          <td><button class="btn btn-outline btn-sm" onclick="showBrandAIProfile()">查看AI扩展信息</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Brand AI Profile Modal (viewable by brand side) -->
+<div class="modal-overlay" id="brandAIProfileModal" style="display:none;" onclick="closeBrandAIProfile()">
+  <div class="modal" style="width:720px;" onclick="event.stopPropagation()">
+    <div class="modal-header"><div class="modal-title">🤖 AI生成的品牌扩展信息 — THE ELEGANT</div><button class="modal-close" onclick="closeBrandAIProfile()">✕</button></div>
+    <div class="modal-body">
+      <div class="info-ribbon" style="background:#faf9ff;border-color:#c4b5fd;color:#5b21b6;">
+        <span>💡</span><span>以下信息由AI基于您提交的品牌资料、网络公开数据及同类品牌分析自动生成。如信息有偏差，可联系商营人员修正。</span>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>品牌定位</div>
+          <div class="profile-value">中高端</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:4px;">基于品牌描述+网络声量分析</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>目标客群</div>
+          <div class="profile-value">25-35岁都市女性</div>
+          <div class="profile-tags"><span class="tag tag-neutral">白领</span><span class="tag tag-neutral">月消费5K-15K</span><span class="tag tag-neutral">品质生活</span></div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>风格标签</div>
+          <div class="profile-tags"><span class="tag tag-info">极简</span><span class="tag tag-info">设计感</span><span class="tag tag-info">通勤</span><span class="tag tag-info">轻奢</span><span class="tag tag-info">环保理念</span><span class="tag tag-info">现代都市</span></div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>竞品品牌</div>
+          <div class="profile-value">COS、Massimo Dutti</div>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:2px;">Theory、ICICLE、OVV</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>典型面积需求</div>
+          <div class="profile-value">80-150 ㎡</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:4px;">基于同类品牌历史铺位数据推理</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>理想楼层偏好</div>
+          <div class="profile-value">2F - 3F</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:4px;">偏好边厅位置</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>合作模式偏好</div>
+          <div class="profile-value">联营为主</div>
+        </div>
+        <div class="profile-card ai-generated" style="border:2px solid #c4b5fd;background:#faf9ff;">
+          <div class="profile-label"><span class="ai-dot"></span>引入价值评分</div>
+          <div style="display:flex;align-items:center;gap:12px;"><div class="score-badge">8.2</div><div style="font-size:12px;color:var(--gray-500);">综合品牌知名度+客群匹配度+品类稀缺性</div></div>
+        </div>
+      </div>
+      <div class="mt-20">
+        <h4 style="font-size:14px;color:var(--gray-800);margin-bottom:8px;">AI品类归集结果</h4>
+        <div style="display:flex;gap:12px;">
+          <div style="flex:1;background:var(--success-bg);border-radius:var(--radius);padding:14px;text-align:center;"><div style="font-size:11px;color:var(--gray-500);">一级品类</div><div style="font-size:16px;font-weight:700;color:#0f766e;">服装服饰</div><div style="font-size:11px;color:var(--success);">置信度 0.94</div></div>
+          <div style="flex:1;background:var(--success-bg);border-radius:var(--radius);padding:14px;text-align:center;"><div style="font-size:11px;color:var(--gray-500);">二级品类</div><div style="font-size:16px;font-weight:700;color:#0f766e;">女装 / 设计师品牌</div><div style="font-size:11px;color:var(--success);">置信度 0.89</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeBrandAIProfile()">关闭</button><button class="btn btn-primary" onclick="closeBrandAIProfile();alert('反馈已提交，商营人员将联系您确认修改。')">信息有误？联系商营人员</button></div>
+  </div>
+</div>
+
+<!-- ==================== STAFF PAGES ==================== -->
+
+<!-- Staff Review (Brand Onboarding Review) -->
+<div class="page active" id="page-staff-review">
+  <div class="page-header">
+    <h1 class="page-title">品牌入驻复核</h1>
+    <p class="page-subtitle">品牌方已提交入驻资料，AI完成审核与扩展，请复核确认</p>
+  </div>
+
+  <!-- Pending Review List -->
+  <div class="card" id="staffReviewList">
+    <div class="card-header flex-between">
+      <h2 class="card-title">待复核品牌申请</h2>
+      <span class="tag tag-warn">2个待处理</span>
+    </div>
+    <table class="review-table">
+      <thead><tr><th>申请编号</th><th>品牌名称</th><th>品牌方</th><th>提交时间</th><th>AI审核</th><th>AI品类归集</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr onclick="openStaffReview('APP20260042')">
+          <td style="font-weight:600;color:var(--navy-600);">APP20260042</td><td><strong>THE ELEGANT</strong></td><td>南京盛世华裳商贸有限公司</td><td>2026-05-21 09:15</td>
+          <td><span class="tag tag-pass">AI建议通过</span></td><td>服装服饰 > 女装/设计师品牌</td>
+          <td><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();openStaffReview('APP20260042')">开始复核</button></td>
+        </tr>
+        <tr onclick="openStaffReview('APP20260038')">
+          <td style="font-weight:600;color:var(--navy-600);">APP20260038</td><td><strong>臻品生活馆</strong></td><td>上海臻品生活家居有限公司</td><td>2026-05-20 16:30</td>
+          <td><span class="tag tag-warn">AI标注存疑</span></td><td>家居生活 > 生活美学</td>
+          <td><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();openStaffReview('APP20260038')">开始复核</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Review Detail (hidden initially) -->
+  <div id="staffReviewDetail" style="display:none;">
+    <button class="btn btn-outline mb-20" onclick="backToReviewList()">← 返回待复核列表</button>
+
+    <!-- Section A: Brand-submitted vs AI-verified -->
+    <div class="card">
+      <div class="card-header flex-between">
+        <h2 class="card-title">一、品牌方提交信息 & AI审核结果</h2>
+        <span class="tag tag-ai">AI已审核</span>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-column brand-col">
+          <div class="col-header">📝 品牌方填写</div>
+          <div class="col-body">
+            <div style="font-size:13px;line-height:2;">
+              <div><strong>公司名称：</strong>南京盛世华裳商贸有限公司</div>
+              <div><strong>信用代码：</strong>91320113MA7XXXXXXX</div>
+              <div><strong>法人代表：</strong>张伟</div>
+              <div><strong>注册资本：</strong>500万元</div>
+              <div><strong>成立日期：</strong>2018-03-15</div>
+              <div><strong>品牌名称：</strong>THE ELEGANT</div>
+              <div><strong>商标注册号：</strong>TM2023CN02588</div>
+              <div><strong>商标类别：</strong>第25类</div>
+              <div><strong>品牌描述：</strong>THE ELEGANT创立于2015年，定位于中高端都市女性市场，以极简设计语言融合现代都市感与环保理念。主打通勤与休闲场景的百搭单品，品牌主张"不费力的优雅"。</div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-column ai-col">
+          <div class="col-header">🤖 AI审核结论</div>
+          <div class="col-body">
+            <div class="check-item"><div class="check-icon pass">✓</div><div class="check-info"><div class="check-label">工商信息一致性 <span class="tag tag-pass">通过</span></div><div class="check-detail">企业状态：存续，信息与工商数据一致</div></div></div>
+            <div class="check-item"><div class="check-icon pass">✓</div><div class="check-info"><div class="check-label">经营异常核查 <span class="tag tag-pass">无风险</span></div><div class="check-detail">无经营异常及严重违法失信记录</div></div></div>
+            <div class="check-item"><div class="check-icon pass">✓</div><div class="check-info"><div class="check-label">商标真实性核验 <span class="tag tag-pass">通过</span></div><div class="check-detail">商标状态有效，类别覆盖申请品类</div></div></div>
+            <div class="check-item"><div class="check-icon pass">✓</div><div class="check-info"><div class="check-label">品牌授权链路 <span class="tag tag-pass">完整</span></div><div class="check-detail">商标持有人→区域授权商→申请方，链路完整</div></div></div>
+            <div class="check-item"><div class="check-icon warn">!</div><div class="check-info"><div class="check-label">授权书到期提醒 <span class="tag tag-warn">注意</span></div><div class="check-detail">授权书将于2028-06-30到期，建议设置提醒</div></div></div>
+            <div class="highlight-box mt-16"><div class="hl-title">AI综合建议：通过</div><p>资质齐全、商标有效、授权链路完整。唯一风险点为授权书到期时间。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section B: AI-expanded brand profile -->
+    <div class="card">
+      <div class="card-header flex-between">
+        <h2 class="card-title">二、AI品牌信息扩展</h2>
+        <div><span class="tag tag-ai">AI自动生成</span><span style="font-size:12px;color:var(--gray-500);margin-left:8px;">商营人员可修改后确认</span></div>
+      </div>
+
+      <div class="info-ribbon" style="background:#faf9ff;border-color:#c4b5fd;color:#5b21b6;">
+        <span>🤖</span><span>以下品牌扩展信息由AI基于品牌方填写的资料、网络公开数据、以及历史同类品牌数据自动生成。请逐项复核，如有偏差可修改后确认。</span>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>品牌定位</div>
+          <div class="profile-value">中高端</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:4px;">基于品牌描述+网络声量分析</div>
+          <div class="profile-edit">✏️ 修改</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>目标客群</div>
+          <div class="profile-value">25-35岁都市女性</div>
+          <div class="profile-tags"><span class="tag tag-neutral">白领</span><span class="tag tag-neutral">月消费5K-15K</span><span class="tag tag-neutral">品质生活</span><span class="tag tag-neutral">时尚敏感</span></div>
+          <div class="profile-edit">✏️ 修改</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>风格标签</div>
+          <div class="profile-tags"><span class="tag tag-info">极简</span><span class="tag tag-info">设计感</span><span class="tag tag-info">通勤</span><span class="tag tag-info">轻奢</span><span class="tag tag-info">环保理念</span><span class="tag tag-info">现代都市</span><span class="tag tag-info">低调优雅</span></div>
+          <div class="profile-edit">✏️ 修改</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>竞品品牌</div>
+          <div class="profile-value">COS</div>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:2px;">Massimo Dutti、Theory、ICICLE、OVV</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:4px;">AI在品牌库中按画像相似度召回</div>
+          <div class="profile-edit">✏️ 修改</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>典型面积需求</div>
+          <div class="profile-value">80-150 ㎡</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:4px;">基于同类品牌历史铺位数据推理</div>
+          <div class="profile-edit">✏️ 修改</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>理想楼层偏好</div>
+          <div class="profile-value">2F - 3F</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:4px;">偏好边厅位置，与同定位品牌聚集</div>
+          <div class="profile-edit">✏️ 修改</div>
+        </div>
+        <div class="profile-card ai-generated">
+          <div class="profile-label"><span class="ai-dot"></span>合作模式偏好</div>
+          <div class="profile-value">联营为主</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:4px;">基于品类+定位推理</div>
+          <div class="profile-edit">✏️ 修改</div>
+        </div>
+        <div class="profile-card ai-generated" style="border:2px solid #c4b5fd;background:#faf9ff;">
+          <div class="profile-label"><span class="ai-dot"></span>引入价值评分</div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="score-badge">8.2</div>
+            <div style="font-size:12px;color:var(--gray-500);">综合品牌知名度<br>+客群匹配度<br>+品类稀缺性+预期坪效</div>
+          </div>
+          <div class="profile-edit">✏️ 修改</div>
+        </div>
+      </div>
+
+      <div class="mt-20">
+        <h4 style="font-size:14px;color:var(--gray-800);margin-bottom:12px;">品类归集结果</h4>
+        <div style="display:flex;gap:16px;">
+          <div style="flex:1;background:var(--navy-50);border-radius:var(--radius);padding:16px;text-align:center;border:1px solid var(--navy-200);">
+            <div style="font-size:11px;color:var(--gray-500);">一级品类</div>
+            <div style="font-size:18px;font-weight:700;color:var(--navy-900);">服装服饰</div>
+            <div style="font-size:11px;color:var(--success);">置信度 0.94</div>
+          </div>
+          <div style="flex:1;background:var(--navy-50);border-radius:var(--radius);padding:16px;text-align:center;border:1px solid var(--navy-200);">
+            <div style="font-size:11px;color:var(--gray-500);">二级品类</div>
+            <div style="font-size:18px;font-weight:700;color:var(--navy-900);">女装 / 设计师品牌</div>
+            <div style="font-size:11px;color:var(--success);">置信度 0.89</div>
+          </div>
+          <div style="flex:1;background:var(--warning-bg);border-radius:var(--radius);padding:16px;text-align:center;border:1px solid var(--warning);">
+            <div style="font-size:11px;color:var(--gray-500);">备选品类</div>
+            <div style="font-size:14px;font-weight:600;color:#92400e;">轻奢女装</div>
+            <div style="font-size:11px;color:#b45309;">置信度 0.76</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group mt-24">
+        <button class="btn btn-gold btn-lg" onclick="confirmStaffReview()">确认复核，提交商品中心领导判定</button>
+        <button class="btn btn-outline btn-lg">要求品牌方补充资料</button>
+        <button class="btn btn-danger btn-lg" onclick="alert('已驳回，请填写驳回理由发送给品牌方')">驳回申请</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- After confirm -->
+  <div class="card" id="staffReviewDone" style="display:none;">
+    <div class="success-state">
+      <div class="success-icon">📋</div>
+      <h3>复核完成！已提交商品中心领导判定</h3>
+      <p>品牌 <strong>THE ELEGANT</strong> 的AI审核结果及扩展画像已提交至<strong>商品中心领导</strong>进行品类归属最终判定。判定通过后品牌将正式入库。</p>
+      <div style="margin-top:16px;padding:16px;background:var(--warning-bg);border-radius:var(--radius);text-align:left;max-width:360px;margin-left:auto;margin-right:auto;border:1px solid var(--warning);">
+        <div style="font-size:12px;color:var(--gray-500);margin-bottom:4px;">当前状态</div>
+        <div><span class="tag tag-warn">待商品中心领导判定品类</span></div>
+        <div style="font-size:12px;color:var(--gray-500);margin-top:8px;">流转路径</div>
+        <div style="font-size:12px;color:var(--gray-600);">品牌方提交 → AI审核 → 商营人员复核 ✓ → <strong style="color:#d97706;">商品中心领导判定</strong> → 品牌入库</div>
+      </div>
+      <div class="mt-24 btn-group" style="justify-content:center;">
+        <button class="btn btn-outline btn-lg" onclick="backToReviewList()">继续复核其他品牌</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contract + Store Recommendation -->
+<div class="page" id="page-contract-recommend">
+  <div class="page-header">
+    <h1 class="page-title">合同申报与铺位推荐</h1>
+    <p class="page-subtitle">CDS合同管理系统 — 为已入库品牌填写申报单并智能匹配铺位</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">选择已入库品牌</h2></div>
+    <div class="form-group" style="max-width:400px;">
+      <label class="form-label">品牌 <span class="required">*</span></label>
+      <select class="form-select" id="contractBrand" onchange="toggleContractForm()">
+        <option value="">请选择已入库品牌</option>
+        <option value="THE ELEGANT">THE ELEGANT — 女装/设计师品牌 (BR20260042)</option>
+        <option value="悦动Pro">悦动Pro — 运动休闲装 (BR20260015)</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="contractFormArea" style="display:none;">
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">商务条件填写</h2></div>
+      <div class="form-grid form-grid-3">
+        <div class="form-group"><label class="form-label">合作模式 <span class="required">*</span></label><select class="form-select"><option value="">请选择</option><option value="联营" selected>联营</option><option value="租赁">租赁</option><option value="经销">经销</option></select></div>
+        <div class="form-group"><label class="form-label">租金预算（元/㎡/月）</label><input class="form-input" value="300-500"></div>
+        <div class="form-group"><label class="form-label">目标面积范围（㎡）</label><input class="form-input" value="80-150"></div>
+        <div class="form-group"><label class="form-label">期望楼层</label><select class="form-select"><option>2F</option><option>3F</option></select></div>
+        <div class="form-group"><label class="form-label">期望门店</label><select class="form-select"><option>南京金鹰新街口店</option></select></div>
+        <div class="form-group"><label class="form-label">期望柜位形态</label><select class="form-select"><option>边厅</option></select></div>
+      </div>
+      <div class="mt-24 text-center"><button class="btn btn-gold btn-lg" id="btnRecommend" onclick="startAIRecommend()">✨ AI智能推荐铺位</button></div>
+    </div>
+
+    <div class="card" id="recommendLoading" style="display:none;">
+      <div class="loading-overlay"><div class="spinner"></div><div style="font-size:14px;color:var(--gray-500);font-weight:500;" class="ai-pulse">AI正在分析品牌画像与全场铺位标签...</div><div style="font-size:12px;color:var(--gray-400);">基于品牌画像（定位/客群/风格/竞品/面积/楼层）进行双路召回+精排</div></div>
+    </div>
+
+    <div id="recommendResults" style="display:none;">
+      <div class="flex-between mb-16"><h2 class="card-title" style="border:none;padding:0;margin:0;">TOP5 推荐铺位</h2><span class="tag tag-info">AI基于品牌画像匹配 · 候选20个 → 精排TOP5</span></div>
+      <div class="store-grid">
+        <div class="store-card" onclick="selectStore(this,1)" id="store1">
+          <div class="store-rank">1</div>
+          <div class="store-header"><div class="store-name">铺位 1101-2F-B12</div><div class="store-meta"><span>📍 新街口店</span><span>🏢 2F</span><span>📐 120㎡</span></div></div>
+          <div class="store-tags">
+            <span class="tag-score">女装标杆 <span class="score">9</span></span><span class="tag-score">设计师品牌聚集 <span class="score">9</span></span><span class="tag-score">边厅展示优势 <span class="score">8</span></span><span class="tag-score">中高端消费场 <span class="score">8</span></span><span class="tag-score">竞品集聚效应 <span class="score">7</span></span><span class="tag-score">浅宽型展示面 <span class="score">7</span></span><span class="tag-score">主动线引流 <span class="score">7</span></span><span class="tag-score">女性消费主力 <span class="score">7</span></span><span class="tag-score">品质生活品牌 <span class="score">6</span></span><span class="tag-score">无遮挡可视 <span class="score">6</span></span>
+          </div>
+          <div class="store-features">
+            <div class="feature-item"><span class="feature-dot"></span>面宽进深比：浅宽型</div><div class="feature-item"><span class="feature-dot"></span>柜位形态：边厅</div><div class="feature-item"><span class="feature-dot"></span>相邻业态：竞品相邻</div><div class="feature-item"><span class="feature-dot"></span>遮挡：无遮挡</div><div class="feature-item"><span class="feature-dot"></span>动线位置：主动线</div><div class="feature-item"><span class="feature-dot"></span>可视性：双面展示</div>
+          </div>
+          <div class="store-actions"><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showStoreDetail(1)">查看详情</button><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();confirmSelectStore(1)">选择此铺位</button></div>
+        </div>
+        <div class="store-card" onclick="selectStore(this,2)" id="store2">
+          <div class="store-rank">2</div>
+          <div class="store-header"><div class="store-name">铺位 1101-2F-A08</div><div class="store-meta"><span>📍 新街口店</span><span>🏢 2F</span><span>📐 95㎡</span></div></div>
+          <div class="store-tags"><span class="tag-score">轻奢女装 <span class="score">8</span></span><span class="tag-score">极简风格匹配 <span class="score">8</span></span><span class="tag-score">年轻客群聚集 <span class="score">7</span></span><span class="tag-score">次动线引流 <span class="score">7</span></span><span class="tag-score">边厅展示 <span class="score">6</span></span><span class="tag-score">竞品相邻 <span class="score">6</span></span><span class="tag-score">品质消费 <span class="score">6</span></span><span class="tag-score">标准进深 <span class="score">5</span></span><span class="tag-score">单面展示 <span class="score">5</span></span><span class="tag-score">通勤女装 <span class="score">5</span></span></div>
+          <div class="store-features"><div class="feature-item"><span class="feature-dot"></span>面宽进深比：标准型</div><div class="feature-item"><span class="feature-dot"></span>柜位形态：边厅</div><div class="feature-item"><span class="feature-dot"></span>相邻业态：互补业态</div><div class="feature-item"><span class="feature-dot"></span>遮挡：轻微遮挡</div><div class="feature-item"><span class="feature-dot"></span>动线位置：次动线</div><div class="feature-item"><span class="feature-dot"></span>可视性：单面展示</div></div>
+          <div class="store-actions"><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showStoreDetail(2)">查看详情</button><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();confirmSelectStore(2)">选择此铺位</button></div>
+        </div>
+        <div class="store-card" onclick="selectStore(this,3)" id="store3">
+          <div class="store-rank">3</div>
+          <div class="store-header"><div class="store-name">铺位 1101-3F-C15</div><div class="store-meta"><span>📍 新街口店</span><span>🏢 3F</span><span>📐 140㎡</span></div></div>
+          <div class="store-tags"><span class="tag-score">大铺位展示 <span class="score">8</span></span><span class="tag-score">设计师品牌层 <span class="score">8</span></span><span class="tag-score">标杆品牌引流 <span class="score">7</span></span><span class="tag-score">边厅双面展 <span class="score">7</span></span><span class="tag-score">主动线位置 <span class="score">7</span></span><span class="tag-score">中高端氛围 <span class="score">6</span></span><span class="tag-score">高客单价 <span class="score">6</span></span><span class="tag-score">无遮挡 <span class="score">5</span></span><span class="tag-score">VIP客群 <span class="score">5</span></span><span class="tag-score">品质女装层 <span class="score">5</span></span></div>
+          <div class="store-features"><div class="feature-item"><span class="feature-dot"></span>面宽进深比：浅宽型</div><div class="feature-item"><span class="feature-dot"></span>柜位形态：边厅</div><div class="feature-item"><span class="feature-dot"></span>相邻业态：竞品+互补</div><div class="feature-item"><span class="feature-dot"></span>遮挡：无遮挡</div><div class="feature-item"><span class="feature-dot"></span>动线位置：主动线</div><div class="feature-item"><span class="feature-dot"></span>可视性：双面展示</div></div>
+          <div class="store-actions"><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showStoreDetail(3)">查看详情</button><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();confirmSelectStore(3)">选择此铺位</button></div>
+        </div>
+        <div class="store-card" onclick="selectStore(this,4)" id="store4">
+          <div class="store-rank">4</div>
+          <div class="store-header"><div class="store-name">铺位 1101-2F-D03</div><div class="store-meta"><span>📍 新街口店</span><span>🏢 2F</span><span>📐 105㎡</span></div></div>
+          <div class="store-tags"><span class="tag-score">女装品牌层 <span class="score">7</span></span><span class="tag-score">都市白领客群 <span class="score">7</span></span><span class="tag-score">中高端消费 <span class="score">6</span></span><span class="tag-score">通勤风格 <span class="score">6</span></span><span class="tag-score">标准边厅 <span class="score">5</span></span><span class="tag-score">次动线 <span class="score">5</span></span><span class="tag-score">展示面一般 <span class="score">4</span></span></div>
+          <div class="store-features"><div class="feature-item"><span class="feature-dot"></span>面宽进深比：深窄型</div><div class="feature-item"><span class="feature-dot"></span>柜位形态：边厅</div><div class="feature-item"><span class="feature-dot"></span>相邻业态：竞品相邻</div><div class="feature-item"><span class="feature-dot"></span>遮挡：无遮挡</div><div class="feature-item"><span class="feature-dot"></span>动线位置：次动线</div><div class="feature-item"><span class="feature-dot"></span>可视性：转角可见</div></div>
+          <div class="store-actions"><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showStoreDetail(4)">查看详情</button><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();confirmSelectStore(4)">选择此铺位</button></div>
+        </div>
+        <div class="store-card" onclick="selectStore(this,5)" id="store5">
+          <div class="store-rank">5</div>
+          <div class="store-header"><div class="store-name">铺位 1101-3F-E07</div><div class="store-meta"><span>📍 新街口店</span><span>🏢 3F</span><span>📐 88㎡</span></div></div>
+          <div class="store-tags"><span class="tag-score">设计师品牌 <span class="score">6</span></span><span class="tag-score">小众品质 <span class="score">6</span></span><span class="tag-score">中岛展示 <span class="score">5</span></span><span class="tag-score">潮流氛围 <span class="score">5</span></span><span class="tag-score">通透视野 <span class="score">4</span></span><span class="tag-score">面积偏小 <span class="score">3</span></span></div>
+          <div class="store-features"><div class="feature-item"><span class="feature-dot"></span>面宽进深比：标准型</div><div class="feature-item"><span class="feature-dot"></span>柜位形态：中岛</div><div class="feature-item"><span class="feature-dot"></span>相邻业态：互补业态</div><div class="feature-item"><span class="feature-dot"></span>遮挡：无遮挡</div><div class="feature-item"><span class="feature-dot"></span>动线位置：主动线</div><div class="feature-item"><span class="feature-dot"></span>可视性：四面通透</div></div>
+          <div class="store-actions"><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showStoreDetail(5)">查看详情</button><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();confirmSelectStore(5)">选择此铺位</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Letter of Intent -->
+<div class="page" id="page-letter-intent">
+  <div class="page-header">
+    <h1 class="page-title">合作意向书管理</h1>
+    <p class="page-subtitle">CDS合同管理系统 — 生成并发送合作意向书</p>
+  </div>
+  <div class="card">
+    <div class="card-header flex-between"><h2 class="card-title">意向书预览</h2><div class="btn-group"><button class="btn btn-outline btn-sm">下载PDF</button><button class="btn btn-gold btn-sm" onclick="alert('意向书已发送至品牌方邮箱')">发送品牌方</button></div></div>
+    <div class="a4-letter">
+      <div class="letter-head"><h2>合 作 意 向 书</h2><div style="font-size:12px;color:var(--gray-500);margin-top:8px;">编号：YI-2026-0042 &nbsp;|&nbsp; 日期：2026年5月21日</div></div>
+      <div class="letter-section"><p>经友好协商，<strong>金鹰国际商贸集团</strong>（甲方）与 <strong>南京盛世华裳商贸有限公司</strong>（乙方），就品牌 <strong>THE ELEGANT</strong> 入驻甲方旗下门店事宜达成合作意向。</p></div>
+      <div class="letter-section"><h4>一、合作基本信息</h4><table><tr><td>合作模式</td><td>联营</td></tr><tr><td>品牌名称</td><td>THE ELEGANT</td></tr><tr><td>品牌品类</td><td>服装服饰 > 女装/设计师品牌</td></tr><tr><td>供应商</td><td>南京盛世华裳商贸有限公司</td></tr></table></div>
+      <div class="letter-section"><h4>二、铺位信息</h4><table><tr><td>铺位编号</td><td>1101-2F-B12</td></tr><tr><td>所在门店</td><td>南京金鹰新街口店</td></tr><tr><td>楼层</td><td>2F（女装/设计师品牌层）</td></tr><tr><td>柜位面积</td><td>120 ㎡</td></tr><tr><td>柜位形态</td><td>边厅 · 浅宽型 · 双面展示</td></tr></table></div>
+      <div class="letter-section"><h4>三、商务条件概要</h4><table><tr><td>合作期限</td><td>3年（2026年7月 - 2029年6月）</td></tr><tr><td>租金模式</td><td>按销售额扣点（以正式合同为准）</td></tr><tr><td>装修标准</td><td>品牌方自行装修，须符合甲方规范</td></tr></table></div>
+      <div class="letter-section"><h4>四、其他约定</h4><p>1. 本意向书为合作意向的初步确认，具体以正式合同为准。<br>2. 有效期至 2026年6月30日。<br>3. 乙方应在收到后 10 个工作日内书面回复确认。</p></div>
+      <div class="letter-sign"><div><strong>甲方：</strong>金鹰国际商贸集团<br><span style="color:#999;">（盖章）</span></div><div><strong>乙方：</strong>南京盛世华裳商贸有限公司<br><span style="color:#999;">（盖章）</span></div></div>
+    </div>
+    <div class="mt-20 text-center"><span class="tag tag-info">AI前置审核：已通过</span><span style="margin-left:8px;font-size:12px;color:var(--gray-500);">审核结论：商务条件合理，建议推进签约</span></div>
+  </div>
+</div>
+
+<!-- Contract Create -->
+<div class="page" id="page-contract-create">
+  <div class="page-header">
+    <h1 class="page-title">创建正式合同</h1>
+    <p class="page-subtitle">CDS合同管理系统 — 意向书确认后，创建正式合同进入签署流程</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header flex-between"><h2 class="card-title">选择已确认意向书</h2></div>
+    <table class="review-table">
+      <thead><tr><th>意向书编号</th><th>品牌名称</th><th>铺位</th><th>合作模式</th><th>意向书状态</th><th>前置审核</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:600;color:var(--navy-600);">YI-2026-0042</td><td><strong>THE ELEGANT</strong></td><td>1101-2F-B12</td><td>联营</td><td><span class="tag tag-pass">品牌方已确认</span></td><td><span class="tag tag-pass">AI审核通过</span></td>
+          <td><button class="btn btn-gold btn-sm" onclick="showContractCreateForm()">创建正式合同</button></td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--navy-600);">YI-2026-0035</td><td><strong>悦动Pro Youth</strong></td><td>1101-1F-A03</td><td>租赁</td><td><span class="tag tag-pass">品牌方已确认</span></td><td><span class="tag tag-pass">AI审核通过</span></td>
+          <td><button class="btn btn-gold btn-sm" onclick="showContractCreateForm()">创建正式合同</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="contractCreateForm" style="display:none;">
+    <div class="card">
+      <div class="card-header flex-between">
+        <h2 class="card-title">正式合同 — THE ELEGANT · 铺位 1101-2F-B12</h2>
+        <span class="tag tag-ai">基于意向书 YI-2026-0042 自动生成</span>
+      </div>
+
+      <div class="info-ribbon">
+        <span>📋</span><span>以下合同内容基于意向书自动填充，商营人员可修改后发起正式签约流程。签约载体：<strong>按商场平面图切分的柜位 + 已入驻品牌</strong></span>
+      </div>
+
+      <h4 style="margin-bottom:12px;color:var(--navy-600);">合作基本信息</h4>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">甲方</label><div style="font-weight:600;padding-top:8px;">金鹰国际商贸集团</div></div>
+        <div class="form-group"><label class="form-label">乙方（供应商）</label><div style="font-weight:600;padding-top:8px;">南京盛世华裳商贸有限公司</div></div>
+        <div class="form-group"><label class="form-label">品牌名称</label><div style="font-weight:600;padding-top:8px;">THE ELEGANT</div></div>
+        <div class="form-group"><label class="form-label">合作模式</label>
+          <select class="form-select"><option selected>联营</option><option>租赁</option><option>经销</option></select>
+        </div>
+      </div>
+
+      <h4 style="margin:20px 0 12px;color:var(--navy-600);">铺位信息</h4>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">铺位编号</label><div style="font-weight:600;padding-top:8px;">1101-2F-B12</div></div>
+        <div class="form-group"><label class="form-label">所在门店</label><div style="font-weight:600;padding-top:8px;">南京金鹰新街口店</div></div>
+        <div class="form-group"><label class="form-label">楼层</label><div style="font-weight:600;padding-top:8px;">2F（女装/设计师品牌层）</div></div>
+        <div class="form-group"><label class="form-label">柜位面积</label><div style="font-weight:600;padding-top:8px;">120 ㎡</div></div>
+      </div>
+
+      <h4 style="margin:20px 0 12px;color:var(--navy-600);">商务条款</h4>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">合作期限 <span class="required">*</span></label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input class="form-input" type="date" value="2026-07-01" style="flex:1;">
+            <span>至</span>
+            <input class="form-input" type="date" value="2029-06-30" style="flex:1;">
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">租金模式 <span class="required">*</span></label>
+          <select class="form-select"><option selected>按销售额扣点</option><option>固定租金</option><option>保底+扣点</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">扣点比例（%）</label><input class="form-input" value="18" type="number"></div>
+        <div class="form-group"><label class="form-label">保底租金（元/㎡/月）</label><input class="form-input" placeholder="如适用"></div>
+        <div class="form-group"><label class="form-label">装修标准 <span class="required">*</span></label>
+          <select class="form-select"><option selected>品牌方自行装修，须符合甲方规范</option><option>甲方统一装修</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">履约保证金（万元）</label><input class="form-input" value="10" type="number"></div>
+      </div>
+
+      <h4 style="margin:20px 0 12px;color:var(--navy-600);">审批信息</h4>
+      <div style="display:flex;gap:12px;font-size:13px;">
+        <div style="flex:1;background:var(--success-bg);border-radius:var(--radius);padding:12px;text-align:center;">
+          <div style="color:var(--gray-500);font-size:11px;">AI前置审核</div>
+          <div style="font-weight:700;color:#0f766e;">已通过</div>
+        </div>
+        <div style="flex:1;background:var(--navy-50);border-radius:var(--radius);padding:12px;text-align:center;">
+          <div style="color:var(--gray-500);font-size:11px;">品牌入驻</div>
+          <div style="font-weight:700;color:var(--navy-600);">已入库</div>
+        </div>
+        <div style="flex:1;background:var(--navy-50);border-radius:var(--radius);padding:12px;text-align:center;">
+          <div style="color:var(--gray-500);font-size:11px;">意向书</div>
+          <div style="font-weight:700;color:var(--navy-600);">品牌方已确认</div>
+        </div>
+      </div>
+
+      <div class="btn-group mt-24">
+        <button class="btn btn-gold btn-lg" onclick="alert('正式合同已创建！合同编号：HT-2026-0042。已进入签署流程，请通知双方完成盖章签署。')">创建合同并发起签署</button>
+        <button class="btn btn-outline btn-lg" onclick="alert('合同已保存为草稿')">保存草稿</button>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('contractCreateForm').style.display='none'">取消</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MANAGER PAGES ==================== -->
+<div class="page" id="page-manager-review">
+  <div class="page-header">
+    <h1 class="page-title">品牌复核与品类判定</h1>
+    <p class="page-subtitle">商品中心领导 — 复核品牌信息真实性，判定品牌与品类归属是否正确</p>
+  </div>
+
+  <div class="info-ribbon">
+    <span style="font-size:18px;">🔍</span>
+    <span>商品中心领导仅负责<strong>品牌信息复核</strong>和<strong>品类归属最终判定</strong>。合同申报、意向书生成、正式合同创建均由商营人员完成。</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header flex-between"><h2 class="card-title">待判定品牌</h2><span class="tag tag-warn">3个待判定</span></div>
+    <table class="review-table">
+      <thead><tr><th>申请编号</th><th>品牌名称</th><th>供应商</th><th>商营提报品类</th><th>AI品类归集</th><th>AI审核</th><th>引入价值</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr onclick="openManagerReview('APP20260042')">
+          <td style="font-weight:600;color:var(--navy-600);">APP20260042</td><td><strong>THE ELEGANT</strong></td><td>南京盛世华裳商贸</td>
+          <td>服装服饰 > 女装/设计师品牌</td><td><span class="tag tag-pass">一致</span></td><td><span class="tag tag-pass">AI通过</span></td>
+          <td><span style="font-weight:700;color:var(--gold-500);">8.2</span></td>
+          <td><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();openManagerReview('APP20260042')">复核判定</button></td>
+        </tr>
+        <tr onclick="openManagerReview('APP20260038')">
+          <td style="font-weight:600;color:var(--navy-600);">APP20260038</td><td><strong>臻品生活馆</strong></td><td>上海臻品生活家居</td>
+          <td>家居生活 > 生活美学</td><td><span class="tag tag-warn">存疑</span></td><td><span class="tag tag-warn">AI存疑</span></td>
+          <td><span style="font-weight:700;color:var(--gold-500);">7.5</span></td>
+          <td><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();openManagerReview('APP20260038')">复核判定</button></td>
+        </tr>
+        <tr onclick="openManagerReview('APP20260035')">
+          <td style="font-weight:600;color:var(--navy-600);">APP20260035</td><td><strong>云端瑜伽生活馆</strong></td><td>北京身心悦动体育</td>
+          <td>运动户外 > 瑜伽</td><td><span class="tag tag-pass">一致</span></td><td><span class="tag tag-pass">AI通过</span></td>
+          <td><span style="font-weight:700;color:var(--gold-500);">7.8</span></td>
+          <td><button class="btn btn-gold btn-sm" onclick="event.stopPropagation();openManagerReview('APP20260035')">复核判定</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">已判定品牌</h2></div>
+    <table class="review-table">
+      <thead><tr><th>申请编号</th><th>品牌名称</th><th>判定结果</th><th>最终品类</th><th>判定人</th><th>判定时间</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;">APP20260030</td><td>云端瑜伽生活馆</td><td><span class="tag tag-pass">品类正确，已通过</span></td><td>运动户外 > 瑜伽</td><td>陈总监</td><td>2026-05-18</td></tr>
+        <tr><td style="font-weight:600;">APP20260025</td><td>潮童天地</td><td><span class="tag tag-fail">品类不符，已驳回</span></td><td>–</td><td>陈总监</td><td>2026-05-16</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-overlay" id="storeDetailModal" style="display:none;" onclick="closeStoreDetail()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header"><div class="modal-title" id="modalStoreTitle">铺位详情</div><button class="modal-close" onclick="closeStoreDetail()">✕</button></div>
+    <div class="modal-body" id="modalStoreBody"></div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeStoreDetail()">关闭</button><button class="btn btn-gold" onclick="closeStoreDetail()">选择此铺位</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmSelectModal" style="display:none;" onclick="closeConfirmModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header"><div class="modal-title">确认选择铺位</div><button class="modal-close" onclick="closeConfirmModal()">✕</button></div>
+    <div class="modal-body" style="text-align:center;">
+      <div style="font-size:48px;margin-bottom:16px;">✅</div>
+      <h3>确认选择该铺位？</h3><p style="color:var(--gray-500);" id="confirmStoreName"></p>
+      <p style="font-size:12px;color:var(--gray-400);margin-top:8px;">选择后铺位信息自动回填至合同申报单</p>
+    </div>
+    <div class="modal-footer" style="justify-content:center;"><button class="btn btn-outline" onclick="closeConfirmModal()">取消</button><button class="btn btn-gold btn-lg" onclick="finalizeSelect()">确认选择</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="managerReviewModal" style="display:none;" onclick="closeManagerReview()">
+  <div class="modal" style="width:700px;" onclick="event.stopPropagation()">
+    <div class="modal-header"><div class="modal-title">品牌复核判定 — THE ELEGANT</div><button class="modal-close" onclick="closeManagerReview()">✕</button></div>
+    <div class="modal-body">
+      <div class="info-ribbon" style="background:#faf9ff;border-color:#c4b5fd;color:#5b21b6;">
+        <span>🤖</span><span>AI已自动审核品牌方提交的资料并扩展了品牌画像，商营人员已复核确认。请判定品牌信息及品类归属是否正确。</span>
+      </div>
+      <h4 style="margin-bottom:8px;">品牌方提交 + AI审核结果</h4>
+      <div class="check-item"><div class="check-icon pass">✓</div><div class="check-info"><div class="check-label">工商信息核验 <span class="tag tag-pass">通过</span></div><div class="check-detail">企业状态存续，与工商数据一致</div></div></div>
+      <div class="check-item"><div class="check-icon pass">✓</div><div class="check-info"><div class="check-label">商标真实性核验 <span class="tag tag-pass">通过</span></div><div class="check-detail">商标有效，类别覆盖申请品类</div></div></div>
+      <div class="check-item"><div class="check-icon pass">✓</div><div class="check-info"><div class="check-label">授权链路核验 <span class="tag tag-pass">完整</span></div><div class="check-detail">授权链路清晰，有效期至2028-06-30</div></div></div>
+      <h4 style="margin-top:20px;margin-bottom:8px;">AI品类归集结果</h4>
+      <div style="display:flex;gap:12px;">
+        <div style="flex:1;background:var(--success-bg);border-radius:var(--radius);padding:14px;text-align:center;border:1px solid #a7f3d0;">
+          <div style="font-size:11px;color:var(--gray-500);">一级品类</div><div style="font-size:16px;font-weight:700;color:#0f766e;">服装服饰</div><div style="font-size:11px;color:var(--success);">置信度 0.94</div>
+        </div>
+        <div style="flex:1;background:var(--success-bg);border-radius:var(--radius);padding:14px;text-align:center;border:1px solid #a7f3d0;">
+          <div style="font-size:11px;color:var(--gray-500);">二级品类</div><div style="font-size:16px;font-weight:700;color:#0f766e;">女装 / 设计师品牌</div><div style="font-size:11px;color:var(--success);">置信度 0.89</div>
+        </div>
+      </div>
+      <h4 style="margin-top:20px;margin-bottom:8px;">AI品牌扩展画像</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px;">
+        <span class="tag tag-info">定位：中高端</span><span class="tag tag-info">客群：25-35岁都市女性</span><span class="tag tag-info">风格：极简·设计感·通勤·轻奢</span><span class="tag tag-info">面积：80-150㎡</span><span class="tag tag-info">楼层：2F-3F</span><span class="tag tag-info">竞品：COS/Massimo Dutti/Theory</span><span class="tag tag-info">引入价值：8.2/10</span>
+      </div>
+      <h4 style="margin-top:20px;margin-bottom:8px;">商营人员复核意见</h4>
+      <p style="font-size:13px;color:var(--gray-600);">商营人员：张敏 | 复核结论：确认信息无误，品类归集准确 | 建议通过</p>
+      <div class="form-group mt-16">
+        <label class="form-label">品类判定 <span class="required">*</span></label>
+        <select class="form-select"><option>服装服饰 > 女装/设计师品牌（AI推荐，置信度0.89）</option><option>服装服饰 > 轻奢女装（备选）</option><option>服装服饰 > 女装/商务时装</option><option>其他（手动输入）</option></select>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-danger" onclick="alert('已驳回：品类归属不符');closeManagerReview()">驳回</button><button class="btn btn-outline" onclick="closeManagerReview()">返回列表</button><button class="btn btn-gold btn-lg" onclick="alert('判定通过！品牌信息属实，品类归属正确。品牌正式入库。');closeManagerReview()">判定通过</button></div>
+  </div>
+</div>
+
+<script>
+// ===== ROLE SWITCHING =====
+let currentRole = 'staff';
+
+function switchRole(role) {
+  currentRole = role;
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[data-role="${role}"]`).classList.add('active');
+
+  const sidebar = document.getElementById('sidebar');
+  const mainContent = document.getElementById('mainContent');
+  const userRoleName = document.getElementById('userRoleName');
+  const userAvatar = document.getElementById('userAvatar');
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+
+  // Show/hide sidebar sections
+  document.getElementById('sidebarBrand').style.display = role === 'brand' ? 'block' : 'none';
+  document.getElementById('sidebarStaff').style.display = role === 'staff' ? 'block' : 'none';
+  document.getElementById('sidebarManager').style.display = role === 'manager' ? 'block' : 'none';
+
+  if (role === 'brand') {
+    sidebar.style.display = 'flex';
+    userRoleName.textContent = '品牌方 · 南京盛世华裳商贸有限公司';
+    userAvatar.textContent = '盛';
+    document.querySelector('[data-page="brand-apply"]').classList.add('active');
+    document.getElementById('page-brand-apply').classList.add('active');
+    resetBrandApply();
+  } else if (role === 'staff') {
+    sidebar.style.display = 'flex';
+    userRoleName.textContent = '张敏 — 商营人员 · 南京金鹰新街口店';
+    userAvatar.textContent = '张';
+    document.querySelector('[data-page="staff-review"]').classList.add('active');
+    document.getElementById('page-staff-review').classList.add('active');
+    document.getElementById('staffReviewList').style.display = 'block';
+    document.getElementById('staffReviewDetail').style.display = 'none';
+    document.getElementById('staffReviewDone').style.display = 'none';
+  } else if (role === 'manager') {
+    sidebar.style.display = 'flex';
+    userRoleName.textContent = '陈建国 — 商品中心总监 · 南京区域';
+    userAvatar.textContent = '陈';
+    document.querySelector('[data-page="manager-review"]').classList.add('active');
+    document.getElementById('page-manager-review').classList.add('active');
+  }
+}
+
+function switchPage(pageName, sidebarItem) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  const pageMap = {
+    'brand-apply': 'page-brand-apply', 'brand-status': 'page-brand-status',
+    'staff-review': 'page-staff-review', 'contract-recommend': 'page-contract-recommend',
+    'letter-intent': 'page-letter-intent', 'contract-create': 'page-contract-create', 'manager-review': 'page-manager-review'
+  };
+  const el = document.getElementById(pageMap[pageName]);
+  if (el) el.classList.add('active');
+  if (sidebarItem) sidebarItem.classList.add('active');
+
+  // Reset review view
+  if (pageName === 'staff-review') {
+    document.getElementById('staffReviewList').style.display = 'block';
+    document.getElementById('staffReviewDetail').style.display = 'none';
+    document.getElementById('staffReviewDone').style.display = 'none';
+  }
+}
+
+// ===== BRAND APPLY STEPS =====
+function brandGoStep(step) {
+  document.querySelectorAll('#brandApplyStepper .step').forEach((s, i) => {
+    s.classList.remove('active', 'done');
+    if (i + 1 < step) s.classList.add('done');
+    if (i + 1 === step) s.classList.add('active');
+  });
+  for (let i = 1; i <= 5; i++) {
+    const el = document.getElementById('baStep' + i);
+    if (el) el.style.display = (i === step) ? 'block' : 'none';
+  }
+
+  // Step 4: Simulate AI processing
+  if (step === 4) {
+    simulateAIProcessing();
+  }
+}
+
+function simulateAIProcessing() {
+  const stages = document.querySelectorAll('#aiProcessingStages .ai-processing-bar');
+  const delays = [800, 1800, 2800, 3800];
+  stages.forEach((stage, i) => {
+    setTimeout(() => {
+      stage.style.opacity = '1';
+      const spinner = stage.querySelector('.ai-spinner');
+      const title = stage.querySelector('.ai-title');
+      const desc = stage.querySelector('.ai-desc');
+      spinner.style.animation = 'spin 0.8s linear infinite';
+      spinner.style.borderTopColor = '#7c3aed';
+      title.style.color = '#5b21b6';
+      const titles = ['工商信息核验完成 ✓', '商标信息核验完成 ✓', '品牌画像扩展完成 ✓', '品类自动归集完成 ✓'];
+      const descs = ['与工商数据库比对一致', '商标状态有效，类别覆盖', '已生成8个维度的品牌画像', '已匹配至CDS品类体系'];
+      title.textContent = titles[i];
+      desc.textContent = descs[i];
+    }, delays[i]);
+  });
+  // Auto proceed to step 5 after all done
+  setTimeout(() => { brandGoStep(5); }, 5000);
+}
+
+function resetBrandApply() {
+  document.querySelectorAll('#brandApplyStepper .step').forEach((s, i) => {
+    s.classList.remove('active', 'done');
+    if (i === 0) s.classList.add('active');
+  });
+  for (let i = 1; i <= 5; i++) {
+    const el = document.getElementById('baStep' + i);
+    if (el) el.style.display = (i === 1) ? 'block' : 'none';
+  }
+}
+
+function switchToBrandStatus() {
+  switchPage('brand-status', document.querySelector('[data-page="brand-status"]'));
+}
+
+// ===== STAFF REVIEW =====
+function openStaffReview(appId) {
+  document.getElementById('staffReviewList').style.display = 'none';
+  document.getElementById('staffReviewDetail').style.display = 'block';
+  document.getElementById('staffReviewDone').style.display = 'none';
+}
+
+function confirmStaffReview() {
+  document.getElementById('staffReviewDetail').style.display = 'none';
+  document.getElementById('staffReviewDone').style.display = 'block';
+  document.getElementById('staffReviewDone').scrollIntoView({behavior:'smooth'});
+}
+
+function backToReviewList() {
+  document.getElementById('staffReviewList').style.display = 'block';
+  document.getElementById('staffReviewDetail').style.display = 'none';
+  document.getElementById('staffReviewDone').style.display = 'none';
+}
+
+// ===== CONTRACT & RECOMMENDATION =====
+function toggleContractForm() {
+  const brand = document.getElementById('contractBrand').value;
+  document.getElementById('contractFormArea').style.display = brand ? 'block' : 'none';
+  document.getElementById('recommendLoading').style.display = 'none';
+  document.getElementById('recommendResults').style.display = 'none';
+}
+
+function startAIRecommend() {
+  document.getElementById('recommendLoading').style.display = 'block';
+  document.getElementById('recommendResults').style.display = 'none';
+  document.getElementById('btnRecommend').disabled = true;
+  setTimeout(() => {
+    document.getElementById('recommendLoading').style.display = 'none';
+    document.getElementById('recommendResults').style.display = 'block';
+    document.getElementById('btnRecommend').disabled = false;
+    document.getElementById('recommendResults').scrollIntoView({behavior:'smooth'});
+  }, 2500);
+}
+
+function selectStore(card, num) {
+  document.querySelectorAll('.store-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+}
+
+function showStoreDetail(num) {
+  const titles = {1:'铺位 1101-2F-B12 — 新街口店 2F',2:'铺位 1101-2F-A08 — 新街口店 2F',3:'铺位 1101-3F-C15 — 新街口店 3F',4:'铺位 1101-2F-D03 — 新街口店 2F',5:'铺位 1101-3F-E07 — 新街口店 3F'};
+  document.getElementById('modalStoreTitle').textContent = titles[num];
+  document.getElementById('modalStoreBody').innerHTML = `<div style="text-align:center;padding:20px;background:var(--gray-100);border-radius:var(--radius);margin-bottom:16px;"><div style="font-size:60px;">🏬</div><div style="font-size:12px;color:var(--gray-500);">平面图位置示意</div></div><div class="form-grid"><div class="form-group"><label class="form-label">铺位ID</label><div style="font-weight:600;">1101-2F-${['B12','A08','C15','D03','E07'][num-1]}</div></div><div class="form-group"><label class="form-label">门店</label><div style="font-weight:600;">南京金鹰新街口店</div></div><div class="form-group"><label class="form-label">楼层</label><div style="font-weight:600;">${num===3||num===5?'3F':'2F'}</div></div><div class="form-group"><label class="form-label">面积</label><div style="font-weight:600;">${[120,95,140,105,88][num-1]} ㎡</div></div></div>`;
+  document.getElementById('storeDetailModal').style.display = 'flex';
+}
+function closeStoreDetail() { document.getElementById('storeDetailModal').style.display = 'none'; }
+
+function confirmSelectStore(num) {
+  const names = {1:'铺位 1101-2F-B12（120㎡ · 2F · 边厅）',2:'铺位 1101-2F-A08（95㎡ · 2F · 边厅）',3:'铺位 1101-3F-C15（140㎡ · 3F · 边厅）',4:'铺位 1101-2F-D03（105㎡ · 2F · 边厅）',5:'铺位 1101-3F-E07（88㎡ · 3F · 中岛）'};
+  document.getElementById('confirmStoreName').textContent = names[num];
+  document.getElementById('confirmSelectModal').style.display = 'flex';
+}
+function closeConfirmModal() { document.getElementById('confirmSelectModal').style.display = 'none'; }
+function finalizeSelect() {
+  closeConfirmModal();
+  switchPage('letter-intent', document.querySelector('[data-page="letter-intent"]'));
+}
+
+// ===== MANAGER REVIEW =====
+function openManagerReview(appId) {
+  document.getElementById('managerReviewModal').style.display = 'flex';
+}
+function closeManagerReview() { document.getElementById('managerReviewModal').style.display = 'none'; }
+
+// ===== BRAND AI PROFILE =====
+function showBrandAIProfile() { document.getElementById('brandAIProfileModal').style.display = 'flex'; }
+function closeBrandAIProfile() { document.getElementById('brandAIProfileModal').style.display = 'none'; }
+
+// ===== CONTRACT CREATE =====
+function showContractCreateForm() {
+  document.getElementById('contractCreateForm').style.display = 'block';
+  document.getElementById('contractCreateForm').scrollIntoView({behavior:'smooth'});
+}
+
+// ===== MODAL CLICK OUTSIDE =====
+document.getElementById('storeDetailModal').addEventListener('click', function(e) { if(e.target===this) closeStoreDetail(); });
+document.getElementById('confirmSelectModal').addEventListener('click', function(e) { if(e.target===this) closeConfirmModal(); });
+document.getElementById('managerReviewModal').addEventListener('click', function(e) { if(e.target===this) closeManagerReview(); });
+document.getElementById('brandAIProfileModal').addEventListener('click', function(e) { if(e.target===this) closeBrandAIProfile(); });
+
+// Init
+switchPage('staff-review', document.querySelector('[data-page="staff-review"]'));
+</script>
+
+</body>
+</html>
